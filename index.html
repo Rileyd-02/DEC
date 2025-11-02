@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>December Itenary</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#ff6b6b; --muted:#a8b3c6; --gold:#f6c85f;
+      --glass: rgba(255,255,255,0.04);
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      background:linear-gradient(180deg,#071021 0%, #0b1b2b 100%);
+      color:#e6eef8;
+      min-height:100vh;
+    }
+    .container{
+      max-width:900px;
+      margin:0 auto;
+      padding:40px 24px;
+    }
+
+    header{text-align:center;margin-bottom:36px;}
+    h1{font-family:'Brush Script MT',cursive;font-size:42px;margin-bottom:12px;}
+    p.lead{color:var(--muted);font-size:16px;line-height:1.5;}
+
+    .timeline{
+      background:var(--card);
+      padding:20px;
+      border-radius:16px;
+      box-shadow:0 6px 30px rgba(0,0,0,0.6);
+      margin-bottom:28px;
+    }
+    .day{
+      background:rgba(255,255,255,0.02);
+      border-radius:12px;
+      padding:14px;
+      margin-bottom:10px;
+    }
+    .day .date{color:var(--gold);font-weight:600;margin-bottom:6px;}
+    .day h3{margin:0;font-size:18px;}
+    .day p{color:var(--muted);margin-top:4px;}
+
+    /* gallery */
+    .gallery{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+    .thumb {
+      width: 90px;
+      height: 90px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+
+    .music-control{
+      display:flex;
+      justify-content:center;
+      margin:20px 0;
+    }
+    button{
+      background:var(--accent);
+      border:none;
+      padding:10px 18px;
+      border-radius:10px;
+      color:white;
+      cursor:pointer;
+      font-size:15px;
+    }
+
+    footer{
+      text-align:center;
+      margin-top:36px;
+      font-size:15px;
+      color:var(--muted);
+      line-height:1.6;
+    }
+
+    footer strong{color:var(--gold);}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Welcome Back Beautiful ❤️</h1>
+      <p class="lead">
+        Here’s our Tentative December itinerary, just for us!! There's more to it but some are better kept as surprises 
+      </p>
+    </header>
+
+    <section class="timeline" id="timeline">
+      <!-- Itinerary injected here -->
+    </section>
+
+    <div class="music-control">
+      <button id="playBtn">Play / Pause Music 🎵</button>
+    </div>
+    <audio id="bgMusic" loop src="assets/Addison Rae - Headphones On (Lyrics).mp3"></audio>
+
+    <div class="gallery" id="gallery">
+        <img class="thumb" src="images/IMG_3393.jpg" >
+        <img class="thumb" src="images/IMG_3395.JPG" >
+        <img class="thumb" src="images/IMG_3651.JPG" >
+        <img class="thumb" src="images/IMG_3664.JPG" >
+        <img class="thumb" src="images/b9ed9c77-b79b-4116-b176-a1bb23ecaac5.JPG" >
+        <img class="thumb" src="images/IMG_3341.JPG" >
+        <img class="thumb" src="images/IMG_3476.JPG" >
+        <img class="thumb" src="images/IMG_3495.JPG" >
+      </div>
+      
+    <footer>
+      <p>
+        Hiii Kaylin, you mean <strong>the world</strong> to me.  
+        I’m so grateful that you’re a part of my life.  
+        And even if the day we met would have never taken place, somehow, someway, on another day,  
+        we would have met and fallen in love. Cant wait to spend more holidays with the sweetest girl on earth ❤️
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const itinerary = [
+      {date:'16 Dec 2025', title:'Arrival Day', desc:'Pick-up at the airport and drop home, maybe grab something on the way home.'},
+      {date:'17 Dec 2025', title:'Down South — Day 1', desc:'Drive to Hikkaduwa'},
+      {date:'18 Dec 2025', title:'Down South — Day 2', desc:'Relax and enjoy the day at the beach.'},
+      {date:'23 Dec 2025', title:'Christmas Party', desc:'Christmas party at Anika’s — dress up & have fun!'},
+      {date:'27 Dec 2025', title:'Wedding', desc:'Attend the wedding in Negombo, stay overnight.'},
+      {date:'30 Dec 2025', title:'Dinner Date', desc:'A fancy dinner to wrap up the year beautifully.'},
+      {date:'31 Dec 2025', title:'New Year\'s Eve', desc:'Celebrate New Year\'s Eve together'},
+      {date:'Museum Date', title:'No specific date', desc:'Walk around colombo and visit the museum together.'},
+    ];
+
+    function renderTimeline() {
+      const container = document.getElementById('timeline');
+      itinerary.forEach(day => {
+        const div = document.createElement('div');
+        div.className = 'day';
+        div.innerHTML = `
+          <div class="date">${day.date}</div>
+          <h3>${day.title}</h3>
+          <p>${day.desc}</p>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    /* Music Control */
+    const bgMusic = document.getElementById('bgMusic');
+    document.getElementById('playBtn').addEventListener('click', () => {
+      if(bgMusic.paused) bgMusic.play(); else bgMusic.pause();
+    });
+
+    /* Gallery Add */
+    document.getElementById('gallery').addEventListener('click',(e)=>{
+      if(e.target.classList.contains('thumb')){
+        const url = prompt('Paste image URL (or leave blank)');
+        if(!url) return;
+        e.target.style.backgroundImage=`url(${url})`;
+        e.target.style.backgroundSize='cover';
+        e.target.style.backgroundPosition='center';
+        e.target.innerText='';
+      }
+    });
+
+    renderTimeline();
+  </script>
+</body>
+</html>
